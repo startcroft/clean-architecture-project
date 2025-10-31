@@ -5,15 +5,17 @@
     "rootDir": ".",
     "outDir": "./dist",
     "baseUrl": ".",
+    "paths": {
+      "@domain/*": ["src/domain/*"],
+      "@application/*": ["src/application/*"],
+      "@infraestructure/*": ["src/infraestructure/*"],
+      "@shared/*": ["src/shared/*"]
+    },
 
     // Environment Settings
-    // See also https://aka.ms/tsconfig/module
     "module": "nodenext",
     "target": "ES2022",
-    "types": [],
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
+    "types": ["node", "vitest/globals"],
     // and npm install -D @types/node
 
     // Other Outputs
@@ -44,6 +46,6 @@
     "skipLibCheck": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src/**/*.ts", "main.ts"],
-  "exclude": ["node_modules", "dist", "test"]
+  "include": ["src/**/*.ts", "tests/**/*.ts", "main.ts"],
+  "exclude": ["node_modules", "dist"]
 }
